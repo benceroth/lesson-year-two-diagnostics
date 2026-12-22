@@ -1,21 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="450" viewBox="0 0 760 450" role="img">
+<title>After: proposed async Reporting boundary</title>
 <defs><marker id="arrow" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
 <polygon points="0 0, 9 3.5, 0 7" fill="context-stroke"/></marker></defs>
 <rect width="100%" height="100%" fill="#fbfcfe"/>
 <text x="28" y="34" font-family="Arial,sans-serif" font-size="20" font-weight="bold" fill="#172b4d">After: proposed async Reporting boundary</text>
-<line x1="184" y1="170" x2="286" y2="65" stroke="#596780" stroke-width="2.4" marker-end="url(#arrow)"/>
-<text x="235" y="109" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#596780">authorize</text>
-<line x1="184" y1="170" x2="286" y2="275" stroke="#596780" stroke-width="2.4" marker-end="url(#arrow)"/>
-<text x="235" y="214" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#596780">notify</text>
-<line x1="184" y1="170" x2="286" y2="170" stroke="#2874a6" stroke-width="2.4" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
-<text x="235" y="162" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#2874a6">invoice-completed event</text>
-<rect x="56" y="148" width="128" height="44" rx="10" fill="#fdecea" stroke="#344563" stroke-width="1.5"/>
-<text x="120" y="175" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#172b4d">Billing</text>
+<path d="M154.9,188.0 Q235.0,137.5 315.1,87.0" fill="none" stroke="#596780" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="196.1" y="115.5" width="64" height="16" fill="#fbfcfe"/>
+<text x="228.1" y="126.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#596780">authorize</text>
+<path d="M156.1,232.0 Q235.0,280.0 313.9,328.0" fill="none" stroke="#596780" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="218.8" y="257.9" width="46" height="16" fill="#fbfcfe"/>
+<text x="241.8" y="268.9" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#596780">notify</text>
+<path d="M184.0,210.0 Q235.0,210.0 286.0,210.0" fill="none" stroke="#2874a6" stroke-width="2.4" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+<rect x="179.0" y="179.0" width="112" height="30" fill="#fbfcfe"/>
+<text x="235.0" y="190.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#2874a6">invoice-completed</text>
+<text x="235.0" y="204.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#2874a6">event</text>
+<rect x="56" y="188" width="128" height="44" rx="10" fill="#fdecea" stroke="#344563" stroke-width="1.5"/>
+<text x="120" y="215" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#172b4d">Billing</text>
 <rect x="286" y="43" width="128" height="44" rx="10" fill="#eaf2f8" stroke="#344563" stroke-width="1.5"/>
 <text x="350" y="70" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#172b4d">Identity</text>
-<rect x="286" y="253" width="128" height="44" rx="10" fill="#eaf2f8" stroke="#344563" stroke-width="1.5"/>
-<text x="350" y="280" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#172b4d">Notifications</text>
-<rect x="286" y="148" width="128" height="44" rx="10" fill="#eaf2f8" stroke="#344563" stroke-width="1.5"/>
-<text x="350" y="175" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#172b4d">Reporting</text>
-<text x="28" y="335" font-family="Arial,sans-serif" font-size="11" fill="#596780">Solid = synchronous/import dependency · dashed = asynchronous event</text>
+<rect x="286" y="328" width="128" height="44" rx="10" fill="#eaf2f8" stroke="#344563" stroke-width="1.5"/>
+<text x="350" y="355" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#172b4d">Notifications</text>
+<rect x="286" y="188" width="128" height="44" rx="10" fill="#eaf2f8" stroke="#344563" stroke-width="1.5"/>
+<text x="350" y="215" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#172b4d">Reporting</text>
+<text x="28" y="425" font-family="Arial,sans-serif" font-size="11" fill="#596780">Proposal: solid = synchronous call; dashed = asynchronous event</text>
 </svg>

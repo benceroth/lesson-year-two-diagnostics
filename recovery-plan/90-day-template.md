@@ -6,11 +6,12 @@ record decisions in [decision-log-template.md](./decision-log-template.md).
 
 Pick **one critical flow** (HarborLedger: the invoice request). Do not start by splitting the application.
 
-## Days 1-10: Map the flow
+## Days 1-10: Map and instrument the flow
 
 - Trace one request through every capability. Record owners, data reads, synchronous dependencies, retry behavior, failure handling.
 - Run `y2diag analyze` on the repository; attach the report.
-- Capture baseline: P95 latency, MTTR, deployments per week.
+- Propagate a trace identifier across the request before changing boundaries.
+- Capture baseline: P95 latency, MTTR, deployments per week, with source and sampling window.
 - Find the work the caller does not need to wait for.
 
 | Evidence checkpoint | Owner | Done when |
@@ -35,11 +36,12 @@ Pick **one critical flow** (HarborLedger: the invoice request). Do not start by 
 | Dependency-direction tests in CI | | a forbidden import fails the build |
 | Contract doc per capability | | stable identifiers/events listed |
 
-**Exit measure:** fewer cross-team edges and cycles in the dependency map; owner share of the bottleneck module rising.
+**Exit measure:** uncontrolled dependencies have explicit contracts and accountable owners. Lower co-change or higher owner share alone is not a success measure; validate actual change and review friction.
 
-## Days 31-45: Instrument the whole request
+## Days 31-45: Refine telemetry and compare remedies
 
-- Propagate one trace identifier (W3C `traceparent`, OpenTelemetry) through every capability on the flow.
+- Close gaps in the trace established during days 1-10; include asynchronous hops.
+- Compare in-process optimization with extraction before selecting the more complex boundary.
 - Dashboards: request P50/P95 latency, error rate; add deployment markers.
 - Set targets (post's local goals: P95 <= 350 ms, MTTR <= 30 min - yours will differ).
 
@@ -75,7 +77,7 @@ Pick **one critical flow** (HarborLedger: the invoice request). Do not start by 
 | Evidence checkpoint | Owner | Done when |
 |---|---|---|
 | Baseline vs. now table | | same definitions as day 1 |
-| Old coupling deleted | | `y2diag` no longer lists the pair/cycle |
+| Old coupling deleted | | the obsolete runtime/import dependency is gone; any remaining co-change has a documented explanation |
 | Decision log closed with review triggers | | |
 
 **Exit measure:** delivery and recovery signals improved together with the diagram. A cleaner diagram alone is not success.

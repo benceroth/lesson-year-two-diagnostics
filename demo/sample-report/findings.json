@@ -7,6 +7,8 @@
         "confidence": 1.0,
         "cross_module": true,
         "cross_team": true,
+        "share_a": 0.36,
+        "share_b": 1.0,
         "support": 30,
         "teams": [
           "billing",
@@ -19,6 +21,8 @@
         "confidence": 1.0,
         "cross_module": true,
         "cross_team": true,
+        "share_a": 0.17,
+        "share_b": 1.0,
         "support": 14,
         "teams": [
           "billing",

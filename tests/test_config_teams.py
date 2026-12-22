@@ -1,9 +1,10 @@
 import unittest
+import tempfile
 from pathlib import Path
 
 import fixture  # noqa: F401  (sets sys.path)
 from y2diag.config import Config, load_config, parse_simple_yaml
-from y2diag.teams import TeamResolver, parse_codeowners
+from y2diag.teams import TeamResolver, parse_codeowners, load_codeowners
 
 
 class ConfigTests(unittest.TestCase):
@@ -34,6 +35,14 @@ class ConfigTests(unittest.TestCase):
 
 class TeamTests(unittest.TestCase):
     CODEOWNERS = "* @org/platform\n/src/billing/ @org/billing\n*.md @org/docs\n/src/billing/legacy/ @org/legacy\n"
+
+    def test_github_codeowners_location_takes_precedence(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / ".github").mkdir()
+            (root / "CODEOWNERS").write_text("* @org/root")
+            (root / ".github" / "CODEOWNERS").write_text("* @org/github")
+            self.assertEqual(load_codeowners(root), [("*", "@org/github")])
 
     def test_codeowners_last_match_wins(self):
         r = TeamResolver(Config(), parse_codeowners(self.CODEOWNERS))

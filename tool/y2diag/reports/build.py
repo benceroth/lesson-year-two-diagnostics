@@ -27,7 +27,7 @@ def findings(res):
     for m in res["ownership"]["modules"]:
         if m["bottleneck"]:
             out.append(
-                f"Ownership bottleneck: `{m['module']}` is edited by {m['teams_touching']} teams, "
+                f"Ownership investigation candidate: `{m['module']}` is edited by {m['teams_touching']} teams, "
                 f"and its owning team ({m['owner']}) authors only {_pct(m['owner_share'])} of the changes."
             )
     for a, b in res["dependencies"]["cycles"]:
@@ -52,12 +52,13 @@ def build_sections(res):
     sections.append({
         "title": "Change coupling",
         "paragraphs": [
-            "File pairs that change in the same commit. *Cross-module* pairs are the expensive ones: "
-            "one change needs coordination between two places. Confidence = co-changes / commits of the less-changed file.",
+            "File pairs that change in the same commit. Cross-module pairs are investigation candidates, not proof of harmful coupling. "
+            "Confidence = co-changes / commits of the less-changed file. If A changes 100 times, B 10 times, and all 10 B edits include A, "
+            "confidence is 1.0 while only 10% of A edits include B. Inspect the shared feature and runtime path before deciding.",
         ],
         "table": {
-            "headers": ["File A", "File B", "Co-changes", "Confidence", "Cross-module", "Cross-team"],
-            "rows": [[p["a"], p["b"], p["support"], p["confidence"],
+            "headers": ["File A", "File B", "Co-changes", "Confidence", "A with B / B with A", "Cross-module", "Cross-team"],
+            "rows": [[p["a"], p["b"], p["support"], p["confidence"], f"{_pct(p['share_a'])} / {_pct(p['share_b'])}",
                       "yes" if p["cross_module"] else "no", "yes" if p["cross_team"] else "no"] for p in pairs],
         },
         "table2": {
@@ -71,7 +72,7 @@ def build_sections(res):
         "title": "Hotspots",
         "paragraphs": [
             "Churn (commits touching the file) multiplied by a simple complexity proxy "
-            "(branch keywords + non-blank lines / 20). Frequently changed *and* hard to change is where risk concentrates.",
+            "(branch keywords + non-blank lines / 20). High scores identify code to inspect; they do not measure actual difficulty or risk.",
         ],
         "table": {
             "headers": ["File", "Team", "Churn", "LOC", "Branches", "Complexity", "Score"],
@@ -86,10 +87,11 @@ def build_sections(res):
         "title": "Ownership by team",
         "paragraphs": [
             "Counts are aggregated per team; individuals are never listed. A module edited by many teams, "
-            "where the owning team authors a minority of changes, is a likely queue: changes wait for someone else's context or review.",
+            "where the owning team authors a minority of changes, may indicate a queue or healthy collaboration. "
+            "Validate actual handoffs and waiting time before drawing an organizational conclusion.",
         ],
         "table": {
-            "headers": ["Module", "Owner team", "Commits", "Teams touching", "Owner share", "Bottleneck"],
+            "headers": ["Module", "Owner team", "Commits", "Teams touching", "Owner share", "Investigate"],
             "rows": [[m["module"], m["owner"], m["commits"], m["teams_touching"], _pct(m["owner_share"]),
                       "YES" if m["bottleneck"] else "no"] for m in own["modules"][:top]],
         },

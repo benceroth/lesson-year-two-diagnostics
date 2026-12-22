@@ -46,7 +46,7 @@ class ReportTests(unittest.TestCase):
             code = main(["analyze", str(fixture.demo_repo()), "--config",
                          str(Path(fixture.ROOT) / "demo" / "config.yaml"), "--out", d, "--top", "3"])
             self.assertEqual(code, 0)
-            self.assertIn("Ownership bottleneck", out.getvalue())
+            self.assertIn("Ownership investigation candidate", out.getvalue())
             self.assertTrue((Path(d) / "report.html").read_text(encoding="utf-8").startswith("<!doctype html>"))
 
     def test_cli_error_on_non_repo(self):

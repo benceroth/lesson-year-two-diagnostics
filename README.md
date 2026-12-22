@@ -1,11 +1,37 @@
-# lesson-year-two-diagnostics
+# Find one architectural connection worth investigating
 
-[![ci](https://github.com/benceroth/lesson-year-two-diagnostics/actions/workflows/ci.yml/badge.svg)](https://github.com/benceroth/lesson-year-two-diagnostics/actions/workflows/ci.yml)
+Use local Git history to identify change coupling, hotspots and ownership signals, then trace one request. A finding is a question to investigate, not proof that a team or module is a problem.
 
-**The question:** is our year-two pain about infrastructure capacity, or about connections and team structure (Conway's Law)?
-**After this you can:** run one command on your own repository and get evidence - change coupling, hotspots, ownership by team, a dependency map - then trace one request to find the wait nobody owns, and start a 90-day recovery plan.
+Companion material for [Why Scalable Architectures Fail in Year Two—and How to Adapt](https://medium.com/@benceroth/why-scalable-architectures-fail-in-year-two-6de2be7f6202). Run the supplied diagnostic against an existing repository, or explore the tracing exercise. The article uses a fictional recovery story to explain how those findings inform a decision.
 
-Companion to *Why Scalable Architectures Fail in Year Two—and How to Adapt* (fictional product: HarborLedger). Story link: [read it on Medium](https://medium.com/@benceroth/why-scalable-architectures-fail-in-year-two-6de2be7f6202).
+## Start here: inspect a known finding
+
+Requires Python 3.10+ and Git. No packages, credentials or cloud services. Run from this repository root:
+
+```bash
+python demo/make_sample_report.py
+```
+
+Open [the generated report](demo/sample-report/report.md) and follow the connection between Billing's invoice file and Reporting's export file. Read both directional percentages: do Reporting changes depend on Billing, or do edits usually cross the boundary in both directions?
+
+The history is deliberately constructed. On your own repository, inspect a co-changing commit and identify the business reason for both edits before proposing a new service. A score can locate a question; it cannot choose the boundary for you.
+
+**Next:** run `python tracing/otel-demo/run_demo.py`. Six local requests expose a Reporting queue when trace context is propagated. Durations vary. The demo uses standard-library HTTP and W3C Trace Context, not the OpenTelemetry SDK.
+
+To analyze your own repository, adapt the [sample configuration](tool/config.example.yaml) and follow [limits](docs/limits.md). Reports stay local and aggregate teams rather than identifying individuals.
+
+[Read the article](https://medium.com/@benceroth/why-scalable-architectures-fail-in-year-two-6de2be7f6202) · [Recovery-plan template](recovery-plan/90-day-template.md)
+
+## See the design
+
+![Before: Billing replies only after Reporting returns. In the proposed design Billing publishes through a queue and replies while Reporting continues independently; the timing is conceptual.](docs/visuals/reporting-boundary.png)
+
+*Reporting can keep working after the customer receives a reply. Queue delivery and retries still need an owner.*
+
+Editable diagrams: [reporting boundary](docs/visuals/reporting-boundary.svg).
+
+<details>
+<summary>Reference, additional experiments and validation</summary>
 
 ## Run it on your own repo/data
 
@@ -100,3 +126,5 @@ Git mining is a signal, not proof; reports are about **modules and flows, not in
 MIT. See [SECURITY.md](./SECURITY.md) and [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 <sub>[Bence Roth](https://broth.hu/)</sub>
+
+</details>

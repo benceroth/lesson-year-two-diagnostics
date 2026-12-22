@@ -4,7 +4,7 @@ import fnmatch
 import posixpath
 from pathlib import Path
 
-CODEOWNERS_LOCATIONS = ("CODEOWNERS", ".github/CODEOWNERS", "docs/CODEOWNERS")
+CODEOWNERS_LOCATIONS = (".github/CODEOWNERS", "CODEOWNERS", "docs/CODEOWNERS")
 
 
 def parse_codeowners(text):

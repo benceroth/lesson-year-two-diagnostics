@@ -27,6 +27,8 @@ def analyze(commits, resolver, cfg):
         pairs.append({
             "a": a, "b": b, "support": support,
             "confidence": round(confidence, 2),
+            "share_a": round(support / file_n[a], 2),
+            "share_b": round(support / file_n[b], 2),
             "cross_module": resolver.module_of(a) != resolver.module_of(b),
             "cross_team": bool(ta and tb and ta != tb),
             "teams": [ta or "unowned", tb or "unowned"],

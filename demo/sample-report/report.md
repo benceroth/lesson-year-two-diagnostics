@@ -8,18 +8,18 @@ Git history is a signal, not proof. This report is about modules and flows, not 
 
 - Strongest cross-module coupling: `src/billing/invoice.py` and `src/reporting/export.py` changed together in 30 commits (confidence 1.0).
 - Top hotspot: `src/billing/invoice.py` (churn 84 x complexity 95.9 = 8055.6).
-- Ownership bottleneck: `src/billing` is edited by 5 teams, and its owning team (billing) authors only 35% of the changes.
+- Ownership investigation candidate: `src/billing` is edited by 5 teams, and its owning team (billing) authors only 35% of the changes.
 - Mutual dependency (cycle) between `src/billing` and `src/notifications`.
 - Mutual dependency (cycle) between `src/billing` and `src/reporting`.
 
 ## Change coupling
 
-File pairs that change in the same commit. *Cross-module* pairs are the expensive ones: one change needs coordination between two places. Confidence = co-changes / commits of the less-changed file.
+File pairs that change in the same commit. Cross-module pairs are investigation candidates, not proof of harmful coupling. Confidence = co-changes / commits of the less-changed file. If A changes 100 times, B 10 times, and all 10 B edits include A, confidence is 1.0 while only 10% of A edits include B. Inspect the shared feature and runtime path before deciding.
 
-| File A | File B | Co-changes | Confidence | Cross-module | Cross-team |
-|---|---|---|---|---|---|
-| src/billing/invoice.py | src/reporting/export.py | 30 | 1.0 | yes | yes |
-| src/billing/invoice.py | src/identity/authz.py | 14 | 1.0 | yes | yes |
+| File A | File B | Co-changes | Confidence | A with B / B with A | Cross-module | Cross-team |
+|---|---|---|---|---|---|---|
+| src/billing/invoice.py | src/reporting/export.py | 30 | 1.0 | 36% / 100% | yes | yes |
+| src/billing/invoice.py | src/identity/authz.py | 14 | 1.0 | 17% / 100% | yes | yes |
 
 **Module pairs (commits touching both)**
 
@@ -30,7 +30,7 @@ File pairs that change in the same commit. *Cross-module* pairs are the expensiv
 
 ## Hotspots
 
-Churn (commits touching the file) multiplied by a simple complexity proxy (branch keywords + non-blank lines / 20). Frequently changed *and* hard to change is where risk concentrates.
+Churn (commits touching the file) multiplied by a simple complexity proxy (branch keywords + non-blank lines / 20). High scores identify code to inspect; they do not measure actual difficulty or risk.
 
 | File | Team | Churn | LOC | Branches | Complexity | Score |
 |---|---|---|---|---|---|---|
@@ -47,9 +47,9 @@ Churn (commits touching the file) multiplied by a simple complexity proxy (branc
 
 ## Ownership by team
 
-Counts are aggregated per team; individuals are never listed. A module edited by many teams, where the owning team authors a minority of changes, is a likely queue: changes wait for someone else's context or review.
+Counts are aggregated per team; individuals are never listed. A module edited by many teams, where the owning team authors a minority of changes, may indicate a queue or healthy collaboration. Validate actual handoffs and waiting time before drawing an organizational conclusion.
 
-| Module | Owner team | Commits | Teams touching | Owner share | Bottleneck |
+| Module | Owner team | Commits | Teams touching | Owner share | Investigate |
 |---|---|---|---|---|---|
 | src/billing | billing | 98 | 5 | 35% | YES |
 | src/reporting | reporting | 78 | 5 | 71% | no |
