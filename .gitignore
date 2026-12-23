@@ -5,6 +5,7 @@ build/
 dist/
 .venv/
 y2diag-report/
+tracing/output/
 spans.jsonl
 tests/_bad.yaml
 .DS_Store

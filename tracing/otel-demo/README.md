@@ -9,7 +9,10 @@ python tracing/otel-demo/run_demo.py
 This starts Billing, Identity, Reporting and Notifications as tiny HTTP services in one process,
 sends six concurrent invoice requests, and renders a request-wide breakdown twice: without and with
 W3C `traceparent` propagation. Without it, 90% of the slowest request is one opaque client call.
-With it, the same time resolves to a `queue.wait` inside Reporting - the queue the post warns about.
+With it, the same time resolves to a `queue.wait` inside Reporting - the wait the story traces.
+
+Output goes to `tracing/output/`, which git ignores. To refresh the committed sample, add
+`--out-dir tracing/sample-output`.
 
 Run services separately (four terminals, `TRACE_FILE=spans.jsonl`):
 

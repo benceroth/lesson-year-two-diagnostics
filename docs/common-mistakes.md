@@ -1,4 +1,4 @@
-# Common mistakes (from the post) and where this repo shows them
+# Common mistakes and where this repo shows them
 
 | Mistake | What to look at here |
 |---|---|
