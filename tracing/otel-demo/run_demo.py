@@ -1,7 +1,7 @@
 """Start the four services in one process, fire concurrent invoice requests, render breakdowns.
 
-    python tracing/otel-demo/run_demo.py            # runs WITHOUT and WITH trace propagation
-    python tracing/otel-demo/run_demo.py --out-dir tracing/sample-output
+    python tracing/otel-demo/run_demo.py            # runs WITHOUT and WITH trace propagation, writes to tracing/output
+    python tracing/otel-demo/run_demo.py --out-dir tracing/sample-output    # refresh the committed sample
 
 Timings are real wall-clock measurements from your machine (sleeps simulate work), so
 numbers vary slightly between runs; the *shape* (a long queue wait that only appears
@@ -50,7 +50,7 @@ def run(propagate, trace_file, requests=6, concurrency=6, export_ms=80):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out-dir", default=str(HERE.parent / "sample-output"))
+    ap.add_argument("--out-dir", default=str(HERE.parent / "output"))
     ap.add_argument("--requests", type=int, default=6)
     ap.add_argument("--concurrency", type=int, default=6)
     args = ap.parse_args(argv)

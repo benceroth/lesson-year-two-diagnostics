@@ -68,7 +68,7 @@ The [before](./demo/sample-report/dependencies-before.svg) and [after](./demo/sa
 ## Tracing demo: the hidden queue (no Docker)
 
 ```bash
-python tracing/otel-demo/run_demo.py
+python tracing/otel-demo/run_demo.py    # writes to tracing/output/ (git-ignored)
 ```
 
 Four tiny stdlib HTTP services (Billing, Identity, Reporting, Notifications) propagate W3C `traceparent` and write spans to JSONL. Six concurrent invoice requests share a single-worker export queue in Reporting. The renderer prints a request-wide breakdown twice - see [tracing/sample-output/breakdown.md](./tracing/sample-output/breakdown.md) (measured on one local run, timings vary):
@@ -76,7 +76,7 @@ Four tiny stdlib HTTP services (Billing, Identity, Reporting, Notifications) pro
 - **Without propagation:** 581 ms of the slowest 646 ms request is one opaque call; nothing says why.
 - **With propagation:** the same time resolves to `reporting: queue.wait 400 ms`.
 
-That is the post's "dependencies become queues" claim, made visible. Docker Compose / collector files exist as **unverified** extras ([details](./tracing/otel-demo/README.md)).
+That is the wait the story describes, made visible: the customer waits for a reporting export they never see. Docker Compose / collector files exist as **unverified** extras ([details](./tracing/otel-demo/README.md)).
 
 ## 90-day plan template
 
@@ -120,6 +120,13 @@ tests/
 ## Known limits
 
 Git mining is a signal, not proof; reports are about **modules and flows, not individuals** (team-level aggregation, never rank people). Static import scanning only. The tracing demo is not the OpenTelemetry SDK. Numbers from the post are *illustrative*; numbers from this repo are *measured on the sample*. See [docs/limits.md](./docs/limits.md).
+
+## Where to go next
+
+| Repo | What it covers |
+|---|---|
+| [lesson-monolith-strangler](https://github.com/benceroth/lesson-monolith-strangler) | Move off a monolith in reversible steps |
+| [lesson-architecture-decisions](https://github.com/benceroth/lesson-architecture-decisions) | Decide whether a technology earns its place |
 
 ## License
 
